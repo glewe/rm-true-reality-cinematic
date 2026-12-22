@@ -6,7 +6,7 @@
 -- Blips are placed on the radar: zenith at the centre, horizon at the rim.
 
 local rad, deg = math.rad, math.deg
-local sin, cos, tan, asin, acos, atan2 = math.sin, math.cos, math.tan, math.asin, math.acos, math.atan2 or math.atan
+local sin, cos, tan, asin, acos = math.sin, math.cos, math.tan, math.asin, math.acos
 
 local function norm360(a) a = a % 360; if a < 0 then a = a + 360 end; return a end
 
