@@ -1,0 +1,28 @@
+;==============================================================================
+; True Reality Wide Release Info
+;
+; @category: Rainmeter
+; @package: True Reality Wide
+; @author: Christian Vichi (TRUE REALITY) - original skin
+; @author: George Lewe - wide skin
+;
+
+------------------------------------------------------------------------------
+[4.8.1]
+
+DATE
+2026-12-23
+
+IMPROVEMENTS
+1. Add area background color to history lines on Analysis skin
+2. Improved memory lines on panel_diag.png
+3. Updated fan skins and settings
+
+------------------------------------------------------------------------------
+[4.8.0]
+
+DATE
+2026-12-22
+
+FEATURES
+1. Adjusted to 3840x1600 screen size
