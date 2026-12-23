@@ -1,0 +1,19 @@
+{
+  "only": [
+    "ini",
+    "lua",
+    "inc",
+    "ps1",
+    "rmskin"
+  ],
+  "exclude": [
+    ".png"
+  ],
+  "mode": "auto",
+  "budgets": {},
+  "routing": {
+    "retrieval": {}
+  },
+  "drift": {},
+  "guidance": {}
+}
