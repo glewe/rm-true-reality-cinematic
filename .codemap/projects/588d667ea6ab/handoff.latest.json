@@ -26,16 +26,22 @@
     "prefix_bytes": 27,
     "delta_bytes": 291,
     "total_bytes": 318,
-    "unchanged_bytes": 0,
-    "reuse_ratio": 0,
-    "prefix_reused": false,
-    "delta_reused": false
+    "unchanged_bytes": 318,
+    "reuse_ratio": 1,
+    "prefix_reused": true,
+    "delta_reused": true,
+    "previous_combined_hash": "6d8abf8fc1f1fc711f991fb5dd93d8f7349a11fbaa69480cedf04869b42d26d2"
   },
   "agent_history": [
     {
       "agent_id": "claude-code",
       "started_at": "2026-12-23T12:34:21.5687905+01:00",
       "ended_at": "2026-12-23T12:34:21.5687905+01:00"
+    },
+    {
+      "agent_id": "claude-code",
+      "started_at": "2026-12-23T17:01:42.9183612+01:00",
+      "ended_at": "2026-12-23T17:01:42.9183612+01:00"
     }
   ],
   "changed_files": [],
