@@ -19,6 +19,8 @@ BUGFIXES
 IMPROVEMENTS
 1. Add heading feature to Navigation skin
 2. Add Recycle Bin summary with threshold colors to Header skin
+3. Add Settings skin with Navigation tab (location and screen facing)
+4. Open Settings from the Header control and every module context menu
 
 ------------------------------------------------------------------------------
 [4.8.1]
