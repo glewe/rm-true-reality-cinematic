@@ -112,11 +112,13 @@ local function sunTimes(jdNoonLocal, tzHours)
   return toLocal(rise), toLocal(set), (w / 360) * 2 * 24, toLocal(Jtransit)
 end
 
-local function place(meter, az, el, radius, dx, dy)
+local function place(meter, az, el, radius, dx, dy, facing)
   local r
   if el >= 0 then r = (90 - el) / 90 * radius else r = radius + 8.889 end
-  local x = cx + r * sin(rad(az))
-  local y = cy - r * cos(rad(az))
+  -- rotate the plot so ScreenFacing is at the top instead of North
+  local rel = rad(norm360(az - facing))
+  local x = cx + r * sin(rel)
+  local y = cy - r * cos(rel)
   SKIN:Bang('!SetOption', meter, 'X', string.format('%.1f', x + (dx or 0)))
   SKIN:Bang('!SetOption', meter, 'Y', string.format('%.1f', y + (dy or 0)))
 end
@@ -177,10 +179,11 @@ function Update()
   set('SunUp', sel > 0 and '1' or '0')
   set('MoonUp', mel > 0 and '1' or '0')
 
-  place('SunBlip', saz, sel, R, -16.5, -16.5)
-  place('MoonBlip', maz, mel, R, -16.5, -16.5)
-  place('SunTag', saz, sel, R, 13.333, -17.778)
-  place('MoonTag', maz, mel, R, 13.333, -17.778)
+  local facing = tonumber(SKIN:GetVariable('ScreenFacing', '0')) or 0
+  place('SunBlip', saz, sel, R, -16.5, -16.5, facing)
+  place('MoonBlip', maz, mel, R, -16.5, -16.5, facing)
+  place('SunTag', saz, sel, R, 13.333, -17.778, facing)
+  place('MoonTag', maz, mel, R, 13.333, -17.778, facing)
   SKIN:Bang('!UpdateMeterGroup', 'Nav')
   return sel
 end
