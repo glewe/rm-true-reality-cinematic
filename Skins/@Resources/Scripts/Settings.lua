@@ -1,5 +1,5 @@
 -- TRUE REALITY // CINEMATIC - Settings skin controller
--- Validates the Navigation form, writes changes to @Resources\Settings.inc
+-- Switches tabs, validates the form fields, writes changes to @Resources\Settings.inc
 -- and refreshes the TRCinematic group so every module picks them up.
 
 local WINDOW_WIDTH = 1120
@@ -38,7 +38,83 @@ local function normalizeDecimal(s)
   return sign .. s
 end
 
+local TABS = {
+  Nav = { x = 54, title = 'NAVIGATION', meta = 'LOCATION + HEADING' },
+  Net = { x = 254, title = 'NETWORK', meta = 'ADAPTER + LATENCY PROBE' },
+  Sto = { x = 454, title = 'STORAGE', meta = 'MONITORED VOLUMES' },
+  Thr = { x = 654, title = 'THRESHOLDS', meta = 'ALERT LIMITS' },
+}
+local activeTab = 'Nav'
+
+-- Accepts 'd', 'D:' or 'D:\' and returns 'D:'.
+local function driveField(label)
+  return {
+    label = label,
+    validate = function(v)
+      local letter = trim(v):match('^(%a):?\\?$')
+      if not letter then return nil, label .. ' MUST BE A DRIVE LETTER, E.G. C:' end
+      return letter:upper() .. ':'
+    end,
+  }
+end
+
+-- Whole number within [min, max].  'below' / 'above' name the paired setting
+-- the value must not exceed / fall under, so warning never passes critical.
+local function numberField(label, min, max, below, above)
+  return {
+    label = label,
+    validate = function(v)
+      v = trim(v)
+      local n = v:match('^%d+$') and tonumber(v)
+      if not n or n < min or n > max then
+        return nil, label .. ' MUST BE A WHOLE NUMBER FROM ' .. min .. ' TO ' .. max
+      end
+      local high = below and tonumber(SKIN:GetVariable(below, ''))
+      if high and n > high then return nil, label .. ' CANNOT EXCEED CRITICAL (' .. high .. ')' end
+      local low = above and tonumber(SKIN:GetVariable(above, ''))
+      if low and n < low then return nil, label .. ' CANNOT BE BELOW WARNING (' .. low .. ')' end
+      return tostring(n)
+    end,
+  }
+end
+
 local FIELDS = {
+  CpuWarn = numberField('CPU LOAD', 1, 100),
+  RamWarn = numberField('MEMORY USED', 1, 100),
+  TempWarn = numberField('TEMP WARNING', 1, 125, 'TempCrit'),
+  TempCrit = numberField('TEMP CRITICAL', 1, 125, nil, 'TempWarn'),
+  BatteryWarn = numberField('BATTERY LOW', 0, 100),
+  DiskWarn = numberField('DISK USED', 1, 100),
+  TrashWarnItems = numberField('WARNING ITEMS', 1, 1000000, 'TrashCritItems'),
+  TrashCritItems = numberField('CRITICAL ITEMS', 1, 1000000, nil, 'TrashWarnItems'),
+  TrashWarnMB = numberField('WARNING MB', 1, 10000000, 'TrashCritMB'),
+  TrashCritMB = numberField('CRITICAL MB', 1, 10000000, nil, 'TrashWarnMB'),
+  Interface = {
+    label = 'INTERFACE',
+    validate = function(v)
+      v = trim(v)
+      if v == '' then return nil, 'INTERFACE IS REQUIRED' end
+      if utf8len(v) > 128 then return nil, 'INTERFACE: 128 CHARACTERS MAX' end
+      -- adapter names may contain one '#' (e.g. "Adapter #2"); two would read as a variable
+      local _, hashes = v:gsub('#', '')
+      if v:find('[%c"%[%]]') or hashes > 1 then return nil, 'INTERFACE HAS INVALID CHARACTERS' end
+      if v:lower() == 'best' then return 'Best' end
+      return v
+    end,
+  },
+  PingHost = {
+    label = 'PING HOST',
+    validate = function(v)
+      v = trim(v)
+      if v == '' then return nil, 'PING HOST IS REQUIRED' end
+      if #v > 253 or not v:match('^[%w%.%-_:]+$') then
+        return nil, 'PING HOST MUST BE A HOST NAME OR IP ADDRESS'
+      end
+      return v
+    end,
+  },
+  Drive1 = driveField('DRIVE 1'),
+  Drive2 = driveField('DRIVE 2'),
   Latitude = {
     label = 'LATITUDE',
     validate = function(v)
@@ -101,6 +177,36 @@ local function setStatus(message, colorKey)
   SKIN:Bang('!Redraw')
 end
 
+function PaintTabs()
+  for key in pairs(TABS) do
+    SKIN:Bang('!SetOption', 'Tab' .. key, 'FontColor', key == activeTab and colors.white or colors.grey)
+    SKIN:Bang('!UpdateMeter', 'Tab' .. key)
+  end
+  SKIN:Bang('!Redraw')
+end
+
+function ShowTab(name)
+  local tab = TABS[name]
+  if not tab then return end
+  activeTab = name
+
+  -- the Hidden variables keep the state when a meter re-reads its options
+  for key in pairs(TABS) do
+    local shown = key == name
+    SKIN:Bang('!SetVariable', 'Hide' .. key, shown and '0' or '1')
+    SKIN:Bang(shown and '!ShowMeterGroup' or '!HideMeterGroup', 'Page' .. key)
+  end
+  SKIN:Bang('!UpdateMeterGroup', 'Page' .. name)
+  SKIN:Bang('!SetOption', 'TabUnderline', 'X', tostring(tab.x))
+  SKIN:Bang('!UpdateMeter', 'TabUnderline')
+  SKIN:Bang('!SetOption', 'Subtitle', 'Text', 'SUITE CONFIGURATION  //  ' .. tab.title)
+  SKIN:Bang('!UpdateMeter', 'Subtitle')
+  SKIN:Bang('!SetOption', 'TabMeta', 'Text', tab.meta)
+  SKIN:Bang('!UpdateMeter', 'TabMeta')
+  PaintTabs()
+  setStatus('SELECT A FIELD TO EDIT', 'grey')
+end
+
 function Center()
   local sx = tonumber(SKIN:GetVariable('SCREENAREAX', '0')) or 0
   local sy = tonumber(SKIN:GetVariable('SCREENAREAY', '0')) or 0
@@ -112,6 +218,7 @@ function Center()
 end
 
 function Initialize()
+  colors.white = SKIN:GetVariable('cWhite', '236,244,250')
   colors.grey = SKIN:GetVariable('cGrey', '138,160,178')
   colors.teal = SKIN:GetVariable('cTeal', '52,212,184')
   colors.red = SKIN:GetVariable('cRed', '240,74,74')
@@ -142,15 +249,25 @@ function Save(field)
     return
   end
 
+  store(field, value, spec.label)
+end
+
+function ToggleTrashAlert()
+  local value = SKIN:GetVariable('TrashRaiseAlert', '1') == '1' and '0' or '1'
+  store('TrashRaiseAlert', value, 'HEADER ALERT')
+end
+
+function store(field, value, label)
   SKIN:Bang('!WriteKeyValue', 'Variables', field, value, settingsFile)
   SKIN:Bang('!SetVariable', field, value)
   SKIN:Bang('!UpdateMeasure', 'mInput')
   SKIN:Bang('!UpdateMeasure', 'mFacing')
+  SKIN:Bang('!UpdateMeasure', 'mTrashAlert')
   SKIN:Bang('!UpdateMeterGroup', 'Form')
   SKIN:Bang('!UpdateMeterGroup', 'Preview')
   SKIN:Bang('!RefreshGroup', 'TRCinematic')
   SKIN:Bang('!Redraw')
-  setStatus(spec.label .. ' SAVED // UPDATING MODULES', 'teal')
+  setStatus(label .. ' SAVED // UPDATING MODULES', 'teal')
 end
 
 function RefreshAll()

@@ -2,14 +2,49 @@
   "root": "D:\\Dev\\Rainmeter Skins\\rm-true-reality-cinematic-wide",
   "canonical_root": "D:\\Dev\\Rainmeter Skins\\rm-true-reality-cinematic-wide",
   "daemon_instance": "dde793137c6ee9923fb2a8d4e1103850",
-  "generation": 3,
-  "updated_at": "2026-12-24T15:31:51.229011+01:00",
-  "file_count": 117,
-  "configured_file_count": 38,
+  "generation": 7,
+  "updated_at": "2026-12-24T15:46:33.1184391+01:00",
+  "file_count": 118,
+  "configured_file_count": 39,
   "hubs": null,
   "importers": {},
   "imports": {},
-  "recent_events": null,
+  "recent_events": [
+    {
+      "time": "2026-12-24T15:42:09.2694349+01:00",
+      "op": "WRITE",
+      "path": "Skins\\@Resources\\Scripts\\Settings.lua",
+      "lang": "lua",
+      "lines": 239,
+      "delta": 239,
+      "size_delta": 7581,
+      "dirty": true
+    },
+    {
+      "time": "2026-12-24T15:46:32.7463245+01:00",
+      "op": "WRITE",
+      "path": "Skins\\@Resources\\Scripts\\Settings.lua",
+      "lang": "lua",
+      "lines": 280,
+      "delta": 41,
+      "size_delta": 1825,
+      "dirty": true
+    }
+  ],
+  "working_set": {
+    "files": {
+      "Skins\\@Resources\\Scripts\\Settings.lua": {
+        "path": "Skins\\@Resources\\Scripts\\Settings.lua",
+        "first_touch": "2026-12-24T15:42:09.3083325+01:00",
+        "last_touch": "2026-12-24T15:46:32.7808569+01:00",
+        "edit_count": 2,
+        "net_delta": 280,
+        "is_hub": false,
+        "importers": 0
+      }
+    },
+    "started_at": "2026-12-24T15:29:11.6139911+01:00"
+  },
   "coverage": {
     "sources": [
       {
@@ -45,6 +80,6 @@
     "filter_fingerprint": "22127716c455f3e957d92e8d19195055097680d9bc4f03fa426a0ee7466a0f42",
     "inventory_fingerprint": "c4e4f14de5a8c8d8b8a3fd840c0232f02244c0ee20968aace0089a499bb93da8",
     "builder_revision": "filegraph-v2",
-    "completed_at": "2026-12-24T15:31:51.2284869+01:00"
+    "completed_at": "2026-12-24T15:46:33.1172993+01:00"
   }
 }
