@@ -2,10 +2,10 @@
   "root": "D:\\Dev\\Rainmeter Skins\\rm-true-reality-cinematic-wide",
   "canonical_root": "D:\\Dev\\Rainmeter Skins\\rm-true-reality-cinematic-wide",
   "daemon_instance": "dde793137c6ee9923fb2a8d4e1103850",
-  "generation": 7,
-  "updated_at": "2026-12-24T15:46:33.1184391+01:00",
+  "generation": 11,
+  "updated_at": "2026-12-24T15:56:42.3611956+01:00",
   "file_count": 118,
-  "configured_file_count": 39,
+  "configured_file_count": 41,
   "hubs": null,
   "importers": {},
   "imports": {},
@@ -78,8 +78,8 @@
     "status": "available",
     "project_root": "D:\\Dev\\Rainmeter Skins\\rm-true-reality-cinematic-wide",
     "filter_fingerprint": "22127716c455f3e957d92e8d19195055097680d9bc4f03fa426a0ee7466a0f42",
-    "inventory_fingerprint": "c4e4f14de5a8c8d8b8a3fd840c0232f02244c0ee20968aace0089a499bb93da8",
+    "inventory_fingerprint": "4450e9164c48db3d8786457d6d83d6918eac1bc19fdbfdfc121c0fa9fef18c9f",
     "builder_revision": "filegraph-v2",
-    "completed_at": "2026-12-24T15:46:33.1172993+01:00"
+    "completed_at": "2026-12-24T15:56:42.3611956+01:00"
   }
 }
