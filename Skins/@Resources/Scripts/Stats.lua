@@ -1,4 +1,4 @@
--- TRUE REALITY // CINEMATIC - rolling statistics for Data Analysis
+-- BLUEHOUND // CINEMATIC - rolling statistics for Data Analysis
 -- For each channel keeps a window of samples and publishes NOW / AVG / PEAK / MIN
 -- as variables  <Name>Now  <Name>Avg  <Name>Peak  <Name>Min.
 

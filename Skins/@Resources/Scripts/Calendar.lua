@@ -1,4 +1,4 @@
--- TRUE REALITY // CINEMATIC - month grid (ISO weeks, Monday first)
+-- BLUEHOUND // CINEMATIC - month grid (ISO weeks, Monday first)
 -- Meters D1..D42 (day numbers), W1..W6 (ISO week numbers).
 
 local lastKey = ''

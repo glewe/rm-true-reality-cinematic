@@ -1,13 +1,13 @@
--- TRUE REALITY // CINEMATIC - Settings skin controller
+-- BLUEHOUND // CINEMATIC - Settings skin controller
 -- Switches tabs, validates the form fields, writes changes to @Resources\Settings.inc
--- and refreshes the TRCinematic group so every module picks them up.
+-- and refreshes the Bluehound group so every module picks them up.
 
 local WINDOW_WIDTH = 1120
 local WINDOW_HEIGHT = 640
 
 local colors = {}
 local settingsFile = ''
-local configName = 'True Reality Cinematic Wide\\Settings'
+local configName = 'Bluehound 3840x1600\\Settings'
 
 local function trim(s)
   return (s:gsub('^%s+', ''):gsub('%s+$', ''))
@@ -265,13 +265,13 @@ function store(field, value, label)
   SKIN:Bang('!UpdateMeasure', 'mTrashAlert')
   SKIN:Bang('!UpdateMeterGroup', 'Form')
   SKIN:Bang('!UpdateMeterGroup', 'Preview')
-  SKIN:Bang('!RefreshGroup', 'TRCinematic')
+  SKIN:Bang('!RefreshGroup', 'Bluehound')
   SKIN:Bang('!Redraw')
   setStatus(label .. ' SAVED // UPDATING MODULES', 'teal')
 end
 
 function RefreshAll()
-  SKIN:Bang('!RefreshGroup', 'TRCinematic')
+  SKIN:Bang('!RefreshGroup', 'Bluehound')
   setStatus('ALL MODULES REFRESHED', 'teal')
 end
 

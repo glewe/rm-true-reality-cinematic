@@ -1,4 +1,4 @@
--- TRUE REALITY // CINEMATIC - module registry
+-- BLUEHOUND // CINEMATIC - module registry
 -- Reads Rainmeter.ini and lights a lamp for every suite module that is loaded.
 -- Lamps are meters R1..Rn; the module list comes from the Modules option.
 
@@ -23,7 +23,7 @@ function Update()
   txt = txt:gsub('%z', '')
   local online = 0
   for i, name in ipairs(mods) do
-    local sec = '[True Reality Cinematic Wide\\' .. name .. ']'
+    local sec = '[Bluehound 3840x1600\\' .. name .. ']'
     local s, e = txt:find(sec, 1, true)
     local active = false
     if e then

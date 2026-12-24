@@ -1,4 +1,4 @@
--- TRUE REALITY // CINEMATIC - navigation solution
+-- BLUEHOUND // CINEMATIC - navigation solution
 -- Real astronomy for the configured latitude/longitude:
 --   sun azimuth/elevation (NOAA), sunrise/sunset, day length,
 --   moon azimuth/elevation (low-precision Meeus), phase and illumination,

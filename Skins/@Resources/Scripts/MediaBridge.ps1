@@ -1,4 +1,4 @@
-# TRUE REALITY // CINEMATIC HUD SUITE - media bridge
+# BLUEHOUND // CINEMATIC HUD SUITE - media bridge
 # Reads Windows' Global System Media Transport Controls (the same source as
 # the Windows 11 media flyout): Spotify, browsers, Media Player, VLC, etc.
 # Writes the session to a cache file and executes play/pause/next/prev
@@ -11,7 +11,7 @@ param(
 )
 $ErrorActionPreference = 'SilentlyContinue'
 $created = $false
-$mutex = New-Object System.Threading.Mutex($true, 'Local\TR_CINEMATIC_MEDIA', [ref]$created)
+$mutex = New-Object System.Threading.Mutex($true, 'Local\BLUEHOUND_MEDIA', [ref]$created)
 if (-not $created) { exit }
 
 Add-Type -AssemblyName System.Runtime.WindowsRuntime
@@ -63,7 +63,7 @@ while ($true) {
     if (-not (Get-Process Rainmeter -ErrorAction SilentlyContinue)) { break }
     if ($Settings -and (Test-Path $Settings)) {
       $ini = [IO.File]::ReadAllText($Settings)
-      if ($ini -notmatch '(?m)^\[True Reality Cinematic Wide\\Media\]\s*\r?\nActive=1') { break }
+      if ($ini -notmatch '(?m)^\[Bluehound 3840x1600\\Media\]\s*\r?\nActive=1') { break }
     }
   }
 

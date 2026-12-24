@@ -1,4 +1,4 @@
--- TRUE REALITY // CINEMATIC - transmission log
+-- BLUEHOUND // CINEMATIC - transmission log
 -- Records genuine state changes observed by the suite, newest first.
 -- Meters: LT1..LTn (time), LC1..LCn (channel), LM1..LMn (message), LB1..LBn (severity bar)
 

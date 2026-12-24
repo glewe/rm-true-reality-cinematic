@@ -1,4 +1,4 @@
-# TRUE REALITY // CINEMATIC HUD SUITE - telemetry bridge
+# BLUEHOUND // CINEMATIC HUD SUITE - telemetry bridge
 # Samples what Rainmeter cannot read natively and writes KEY=VALUE lines to
 # a cache file that the skins parse with WebParser.  Single instance (mutex);
 # exits by itself when Rainmeter closes or no suite module is active.
@@ -10,7 +10,7 @@ param(
 )
 $ErrorActionPreference = 'SilentlyContinue'
 $created = $false
-$mutex = New-Object System.Threading.Mutex($true, 'Local\TR_CINEMATIC_TELEMETRY', [ref]$created)
+$mutex = New-Object System.Threading.Mutex($true, 'Local\BLUEHOUND_TELEMETRY', [ref]$created)
 if (-not $created) { exit }
 if ($Interval -lt 2) { $Interval = 2 }
 $inv = [Globalization.CultureInfo]::InvariantCulture
@@ -39,7 +39,7 @@ while ($true) {
     if (-not (Get-Process Rainmeter -ErrorAction SilentlyContinue)) { break }
     if ($Settings -and (Test-Path $Settings)) {
       $ini = [IO.File]::ReadAllText($Settings)
-      if ($ini -notmatch '(?m)^\[True Reality Cinematic Wide\\[^\]]+\]\s*\r?\nActive=1') { break }
+      if ($ini -notmatch '(?m)^\[Bluehound 3840x1600\\[^\]]+\]\s*\r?\nActive=1') { break }
     }
   }
 

@@ -1,5 +1,5 @@
 -- =====================================================================
---  TRUE REALITY // CINEMATIC HUD SUITE - media route (TR-08)
+--  BLUEHOUND // CINEMATIC HUD SUITE - media route (TR-08)
 --  Picks the active source: AIMP (read natively through Rainmeter's
 --  NowPlaying measure) when AIMP has a track loaded/playing, otherwise
 --  the Windows GSMTC bridge cache (MediaBridge.ps1). Drives the text,
