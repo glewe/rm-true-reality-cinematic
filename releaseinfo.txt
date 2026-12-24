@@ -8,6 +8,19 @@
 ;
 
 ------------------------------------------------------------------------------
+[4.8.2]
+
+DATE
+2026-12-24
+
+BUGFIXES
+1. Add Fans skin to moduke registry in Identity skin
+
+IMPROVEMENTS
+1. Add heading feature to Navigation skin
+2. Add Recycle Bin summary with threshold colors to Header skin
+
+------------------------------------------------------------------------------
 [4.8.1]
 
 DATE
