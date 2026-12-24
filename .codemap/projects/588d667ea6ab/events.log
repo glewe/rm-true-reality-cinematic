@@ -7,3 +7,5 @@
 2026-12-24 17:00:22 | WRITE  | Skins\@Resources\Scripts\Settings.lua    |  280 |        | dirty
 2026-12-24 17:00:23 | WRITE  | Skins\@Resources\Scripts\Solar.lua       |  189 |   +189 | dirty
 2026-12-24 17:00:23 | WRITE  | Skins\@Resources\Scripts\Stats.lua       |   52 |    +52 | dirty
+2026-12-24 18:41:24 | WRITE  | Skins\@Resources\Scripts\Settings.lua    |  282 |     +2 | dirty
+2026-12-24 20:17:24 | REMOVE | Skins\@Resources\Scripts\EventLog.lua    |    0 |   -160 | 

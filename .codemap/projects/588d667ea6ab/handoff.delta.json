@@ -1,11 +1,90 @@
 {
-  "changed": [],
+  "changed": [
+    {
+      "path": "Skins-1080p/@Resources/Scripts/Settings.lua",
+      "hash": "7037bf879ca2bc29dfeda4b2e56398541ce3da5170de74d7588bdb649181b742",
+      "size": 9512,
+      "status": "staged"
+    },
+    {
+      "path": "Skins/@Resources/Scripts/Settings.lua",
+      "hash": "651e520fa573dbff86e4d799e741bdc9562d6ea76714b6b11035cd7ef2a0391d",
+      "size": 9512,
+      "status": "staged"
+    },
+    {
+      "path": "releaseinfo.txt",
+      "hash": "864354ab99fff32a6e5eeeb87920a9c8c35eded0f2592362b80f7f3fe55915e3",
+      "size": 1360,
+      "status": "staged"
+    }
+  ],
   "risk_files": [],
-  "recent_events": [],
-  "next_steps": [],
+  "recent_events": [
+    {
+      "time": "2026-12-24T15:42:09.2694349+01:00",
+      "op": "WRITE",
+      "path": "Skins\\@Resources\\Scripts\\Settings.lua",
+      "delta": 239
+    },
+    {
+      "time": "2026-12-24T15:46:32.7463245+01:00",
+      "op": "WRITE",
+      "path": "Skins\\@Resources\\Scripts\\Settings.lua",
+      "delta": 41
+    },
+    {
+      "time": "2026-12-24T17:00:22.6976817+01:00",
+      "op": "WRITE",
+      "path": "Skins\\@Resources\\Scripts\\Calendar.lua",
+      "delta": 53
+    },
+    {
+      "time": "2026-12-24T17:00:22.7535769+01:00",
+      "op": "WRITE",
+      "path": "Skins\\@Resources\\Scripts\\EventLog.lua",
+      "delta": 160
+    },
+    {
+      "time": "2026-12-24T17:00:22.8219835+01:00",
+      "op": "WRITE",
+      "path": "Skins\\@Resources\\Scripts\\MediaRoute.lua",
+      "delta": 159
+    },
+    {
+      "time": "2026-12-24T17:00:22.8824198+01:00",
+      "op": "WRITE",
+      "path": "Skins\\@Resources\\Scripts\\Registry.lua",
+      "delta": 58
+    },
+    {
+      "time": "2026-12-24T17:00:22.9413766+01:00",
+      "op": "WRITE",
+      "path": "Skins\\@Resources\\Scripts\\Settings.lua"
+    },
+    {
+      "time": "2026-12-24T17:00:23.004405+01:00",
+      "op": "WRITE",
+      "path": "Skins\\@Resources\\Scripts\\Solar.lua",
+      "delta": 189
+    },
+    {
+      "time": "2026-12-24T17:00:23.0629309+01:00",
+      "op": "WRITE",
+      "path": "Skins\\@Resources\\Scripts\\Stats.lua",
+      "delta": 52
+    },
+    {
+      "time": "2026-12-24T18:41:24.7698114+01:00",
+      "op": "WRITE",
+      "path": "Skins\\@Resources\\Scripts\\Settings.lua",
+      "delta": 2
+    }
+  ],
+  "next_steps": [
+    "Run tests covering changed files before handoff."
+  ],
   "open_questions": [
-    "No changed files detected vs main. Confirm the base ref and branch state.",
-    "Dependency graph context was unavailable; risk files may be incomplete.",
-    "No recent timeline events matched the lookback window."
+    "Dependency graph context was unavailable; risk files may be incomplete."
   ]
 }
